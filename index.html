@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RUN TRACKER PRO | Luxury Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#c026d3", secondary: "#0ea5e9", luxury: "#fbbf24", dark: "#020617", card: "#0f172a",
+            },
+            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"], },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: "Plus Jakarta Sans", sans-serif; transition: all 0.3s ease; }
+      .glass-panel { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(251, 191, 36, 0.1); }
+      .light .glass-panel { background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0, 0, 0, 0.05); }
+      .gradient-text { background: linear-gradient(to right, #c026d3, #0ea5e9); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+      .gold-border { border: 1px solid rgba(251, 191, 36, 0.3); }
+      .fab-shadow { box-shadow: 0 10px 25px -5px rgba(192, 38, 211, 0.5); }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #020617; }
+      ::-webkit-scrollbar-thumb { background: #c026d3; border-radius: 10px; }
+      .tab-active { border-bottom: 3px solid #fbbf24; color: #fbbf24; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .animate-fade-in { animation: fadeIn 0.5s ease forward; }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-200 dark:bg-slate-950 dark:text-slate-200 light:bg-slate-50 light:text-slate-800 min-h-screen">
+    
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-amber-500/20 px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-fuchsia-600 to-sky-500 rounded-xl flex items-center justify-center shadow-lg"><i class="fas fa-running text-white text-xl"></i></div>
+        <span class="text-2xl font-bold tracking-tighter gradient-text uppercase">RunPro Luxury</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-800 transition duration-300"><i id="theme-icon" class="fas fa-moon text-luxury"></i></button>
+        <div class="hidden md:flex items-center space-x-2 bg-slate-800/50 p-1 rounded-full border border-amber-500/20">
+          <img src="https://ui-avatars.com/api/?name=Admin+User&background=c026d3&color=fff" class="w-8 h-8 rounded-full" alt="profile"/>
+          <span class="px-2 text-sm font-medium">Master Runner</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto p-6">
+      
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-4 mb-8 border-b border-slate-800">
+        <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn px-6 py-3 font-semibold transition tab-active"><i class="fas fa-chart-line mr-2"></i>Dashboard</button>
+        <button onclick="switchTab('users')" id="btn-users" class="tab-btn px-6 py-3 font-semibold transition text-slate-400 hover:text-luxury"><i class="fas fa-users mr-2"></i>Users</button>
+        <button onclick="switchTab('activities')" id="btn-activities" class="tab-btn px-6 py-3 font-semibold transition text-slate-400 hover:text-luxury"><i class="fas fa-history mr-2"></i>Activities</button>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="dashboard-section" class="tab-content">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <div class="glass-panel p-6 rounded-3xl gold-border hover:scale-105 transition transform duration-300">
+            <p class="text-slate-400 text-sm">Total Distance</p>
+            <h3 class="text-3xl font-bold text-sky-400">1,284.5 <span class="text-sm text-slate-500">KM</span></h3>
+            <div class="mt-2 text-xs text-emerald-400"><i class="fas fa-arrow-up"></i> 12% from last month</div>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl gold-border hover:scale-105 transition transform duration-300">
+            <p class="text-slate-400 text-sm">Avg. Pace</p>
+            <h3 class="text-3xl font-bold text-fuchsia-500">05:45 <span class="text-sm text-slate-500">min/km</span></h3>
+            <div class="mt-2 text-xs text-emerald-400"><i class="fas fa-arrow-down"></i> 0.2s improvement</div>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl gold-border hover:scale-105 transition transform duration-300">
+            <p class="text-slate-400 text-sm">Calories Burned</p>
+            <h3 class="text-3xl font-bold text-luxury">84,200 <span class="text-sm text-slate-500">KCAL</span></h3>
+            <div class="mt-2 text-xs text-fuchsia-400 font-bold uppercase tracking-widest">Elite Status</div>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl gold-border hover:scale-105 transition transform duration-300">
+            <p class="text-slate-400 text-sm">Goal Progress</p>
+            <h3 class="text-3xl font-bold text-white">85%</h3>
+            <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden"><div class="bg-gradient-to-r from-fuchsia-600 to-sky-400 h-full w-[85%]"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div id="users-section" class="tab-content hidden">
+        <div class="glass-panel rounded-3xl gold-border overflow-hidden">
+          <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+            <h2 class="text-xl font-bold">Runner Directory</h2>
+            <button onclick="fetchUsers()" class="text-sm bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-full transition"><i class="fas fa-sync-alt mr-2"></i>Refresh Data</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-slate-900/50 text-slate-400 text-sm uppercase">
+                <tr><th class="p-4">User</th><th class="p-4">Email</th><th class="p-4">Goal</th><th class="p-4">Created At</th><th class="p-4">Status</th></tr>
+              </thead>
+              <tbody id="user-table-body"><!-- Data populated here --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activities Section -->
+      <div id="activities-section" class="tab-content hidden">
+        <div class="flex justify-end mb-4">
+            <button onclick="fetchActivities()" class="text-sm glass-panel gold-border hover:bg-slate-800 px-4 py-2 rounded-full transition"><i class="fas fa-sync-alt text-sky-400 mr-2"></i>Sync Activities from Cloud</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="activity-grid">
+          <!-- Data populated here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button (FAB) -->
+    <div id="fab-container" class="fixed bottom-8 right-8 z-[100]">
+      <button onclick="toggleFab()" id="fab-main" class="w-16 h-16 bg-gradient-to-tr from-fuchsia-600 to-sky-500 rounded-full flex items-center justify-center text-white text-2xl fab-shadow hover:scale-110 active:scale-95 transition transform duration-300">
+        <i class="fas fa-plus" id="fab-icon"></i>
+      </button>
+      
+      <!-- FAB Panel -->
+      <div id="fab-panel" class="absolute bottom-20 right-0 w-[90vw] md:w-[450px] glass-panel rounded-3xl gold-border shadow-2xl p-8 hidden scale-90 origin-bottom-right transition-all duration-300 opacity-0">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-bold gradient-text">Record New Entry</h3>
+          <div class="flex space-x-2">
+            <button onclick="switchForm('user')" id="form-tab-user" class="text-xs font-bold px-3 py-1 rounded-full bg-fuchsia-600 text-white">USER</button>
+            <button onclick="switchForm('activity')" id="form-tab-activity" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400">ACTIVITY</button>
+          </div>
+        </div>
+
+        <!-- User Form -->
+        <form id="user-form" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Full Name</label>
+              <input type="text" id="u-name" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-luxury outline-none transition" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Email</label>
+              <input type="email" id="u-email" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-luxury outline-none transition" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Password</label>
+              <input type="password" id="u-pass" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-luxury outline-none transition" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Goal Distance (KM)</label>
+              <input type="number" id="u-goal" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-luxury outline-none transition" />
+            </div>
+          </div>
+          <button type="button" id="btn-save-user" onclick="handleSaveUser()" class="w-full py-4 bg-gradient-to-r from-fuchsia-600 to-sky-500 rounded-xl font-bold uppercase tracking-widest shadow-lg mt-4 hover:brightness-110 transition flex justify-center items-center">
+            Save Profile
+          </button>
+        </form>
+
+        <!-- Activity Form -->
+        <form id="activity-form" class="space-y-4 hidden">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Distance (KM)</label>
+              <input type="number" step="0.01" id="a-dist" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-sky-500 outline-none transition" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] uppercase text-slate-500 ml-2">Duration (Min)</label>
+              <input type="number" step="0.1" id="a-dur" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:border-sky-500 outline-none transition" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] uppercase text-slate-500 ml-2">Activity Proof (Photo)</label>
+            <div class="relative w-full h-24 border-2 border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center hover:border-luxury transition cursor-pointer bg-slate-800/30">
+              <i class="fas fa-cloud-upload-alt text-2xl text-slate-500 mb-1"></i>
+              <span class="text-[10px] text-slate-500" id="file-label">Click to upload GPX or Screenshot</span>
+              <input type="file" id="a-file" onchange="handleFileProcessing(event)" class="absolute inset-0 opacity-0 cursor-pointer" accept="image/*"/>
+            </div>
+          </div>
+          <button type="button" id="btn-save-activity" onclick="handleSaveActivity()" class="w-full py-4 bg-gradient-to-r from-sky-500 to-fuchsia-600 rounded-xl font-bold uppercase tracking-widest shadow-lg mt-4 hover:brightness-110 transition flex justify-center items-center">
+            Log Activity
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript & API Logic -->
+    <script>
+      // ⚠️ นำ URL ของ Web App (Google Apps Script) ที่ Deploy แบบ "Anyone" มาใส่ตรงนี้
+      const API_URL = "https://script.google.com/macros/s/AKfycbwyJ98V94xOvlSvbSsRJwGdLz501tKKonDmOKq4BXQB4gBYJdikcC2dO820njfY7_Pb/exec";
+      
+      let state = {
+        theme: "dark", activeTab: "dashboard",
+        currentFile: { base64: null, fileName: null, mimeType: null, previewUrl: null }
+      };
+
+      function toggleTheme() {
+        const html = document.querySelector("html");
+        const icon = document.getElementById("theme-icon");
+        html.classList.toggle("dark"); html.classList.toggle("light");
+        icon.classList.replace(html.classList.contains("dark") ? "fa-sun" : "fa-moon", html.classList.contains("dark") ? "fa-moon" : "fa-sun");
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-content").forEach((el) => el.classList.add("hidden"));
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("tab-active", "text-luxury");
+          btn.classList.add("text-slate-400");
+        });
+        document.getElementById(`${tab}-section`).classList.remove("hidden");
+        const activeBtn = document.getElementById(`btn-${tab}`);
+        activeBtn.classList.add("tab-active");
+        activeBtn.classList.remove("text-slate-400");
+        
+        if(tab === 'users') fetchUsers();
+        if(tab === 'activities') fetchActivities();
+      }
+
+      function toggleFab() {
+        const panel = document.getElementById("fab-panel");
+        const icon = document.getElementById("fab-icon");
+        if (panel.classList.contains("hidden")) {
+          panel.classList.remove("hidden");
+          setTimeout(() => { panel.classList.remove("opacity-0", "scale-90"); panel.classList.add("opacity-100", "scale-100"); }, 10);
+          icon.classList.replace("fa-plus", "fa-times");
+        } else {
+          panel.classList.remove("opacity-100", "scale-100"); panel.classList.add("opacity-0", "scale-90");
+          setTimeout(() => panel.classList.add("hidden"), 300);
+          icon.classList.replace("fa-times", "fa-plus");
+        }
+      }
+
+      function switchForm(formType) {
+        const [uForm, aForm] = [document.getElementById("user-form"), document.getElementById("activity-form")];
+        const [uTab, aTab] = [document.getElementById("form-tab-user"), document.getElementById("form-tab-activity")];
+        if (formType === "user") {
+          uForm.classList.remove("hidden"); aForm.classList.add("hidden");
+          uTab.className = "text-xs font-bold px-3 py-1 rounded-full bg-fuchsia-600 text-white";
+          aTab.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400";
+        } else {
+          uForm.classList.add("hidden"); aForm.classList.remove("hidden");
+          aTab.className = "text-xs font-bold px-3 py-1 rounded-full bg-sky-500 text-white";
+          uTab.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400";
+        }
+      }
+
+      function handleFileProcessing(event) {
+        const file = event.target.files[0];
+        const label = document.getElementById("file-label");
+        if (file) {
+          label.innerText = `Selected: ${file.name}`;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            state.currentFile.previewUrl = e.target.result;
+            state.currentFile.base64 = e.target.result.split(",")[1]; 
+            state.currentFile.fileName = file.name;
+            state.currentFile.mimeType = file.type;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      async function handleSaveUser() {
+        const name = document.getElementById("u-name").value;
+        const email = document.getElementById("u-email").value;
+        const pass = document.getElementById("u-pass").value;
+        const goal = document.getElementById("u-goal").value;
+        
+        if (!name || !email) return alert("Name and Email are required");
+
+        const btn = document.getElementById("btn-save-user");
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+        btn.disabled = true;
+
+        const payload = {
+          action: "register",
+          data: { FullName: name, Email: email, Password: pass, GoalDistance: goal }
+        };
+
+        try {
+          // ⚠️ ส่งแบบ text/plain ห้ามใส่ mode: "no-cors" เด็ดขาด
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          console.log("Register Response:", result);
+          alert("Profile saved successfully!");
+          document.getElementById("user-form").reset();
+          toggleFab();
+          if(document.getElementById("users-section").classList.contains("hidden") === false) fetchUsers();
+        } catch (error) {
+          console.error("Error saving user:", error);
+          alert("Failed to save data. See console.");
+        } finally {
+          btn.innerHTML = 'Save Profile'; btn.disabled = false;
+        }
+      }
+
+      async function handleSaveActivity() {
+        const dist = document.getElementById("a-dist").value;
+        const dur = document.getElementById("a-dur").value;
+        
+        if (!dist || !dur) return alert("Distance and Duration are required");
+
+        const btn = document.getElementById("btn-save-activity");
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Syncing to Cloud...';
+        btn.disabled = true;
+
+        const payload = {
+          action: "addActivity",
+          data: {
+            UserID: "U-GUEST",
+            Timestamp: new Date().toISOString(),
+            DistanceKM: Number(dist),
+            DurationSeconds: Math.round(Number(dur) * 60),
+            Pace: calculatePace(Number(dist), Number(dur)),
+            Calories: estimateCalories(Number(dist), Number(dur)),
+            fileBase64: state.currentFile.base64,
+            fileName: state.currentFile.fileName,
+            mimeType: state.currentFile.mimeType
+          }
+        };
+
+        try {
+          // ⚠️ ส่งแบบ text/plain ห้ามใส่ mode: "no-cors" เด็ดขาด
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          console.log("Activity Response:", result);
+          alert("Activity Logged Successfully!");
+          
+          document.getElementById("activity-form").reset();
+          document.getElementById("file-label").innerText = "Click to upload GPX or Screenshot";
+          state.currentFile = { base64: null, fileName: null, mimeType: null, previewUrl: null };
+          toggleFab();
+          
+          if(document.getElementById("activities-section").classList.contains("hidden") === false) fetchActivities();
+        } catch (error) {
+          console.error("Error saving activity:", error);
+          alert("Failed to sync with cloud. See console.");
+        } finally {
+          btn.innerHTML = 'Log Activity'; btn.disabled = false;
+        }
+      }
+
+      function calculatePace(distanceKm, durationMin) {
+        if (!distanceKm || !durationMin) return "-";
+        const paceMin = durationMin / distanceKm;
+        const minutes = Math.floor(paceMin);
+        const seconds = Math.round((paceMin - minutes) * 60);
+        return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+      }
+
+      function estimateCalories(distanceKm, durationMin) {
+        if (!distanceKm || !durationMin) return 0;
+        return Math.round(distanceKm * 60 * 0.95);
+      }
+
+      async function fetchActivities() {
+        const grid = document.getElementById("activity-grid");
+        grid.innerHTML = Array(3).fill(`
+          <div class="glass-panel p-6 rounded-3xl gold-border relative overflow-hidden animate-pulse">
+            <div class="flex items-center space-x-4 mb-4"><div class="w-12 h-12 rounded-2xl bg-slate-700/50"></div><div class="space-y-2"><div class="h-4 w-24 bg-slate-700/50 rounded"></div><div class="h-3 w-32 bg-slate-800 rounded"></div></div></div>
+            <div class="grid grid-cols-3 gap-4 mb-4"><div class="h-10 bg-slate-800 rounded"></div><div class="h-10 bg-slate-800 rounded"></div><div class="h-10 bg-slate-800 rounded"></div></div>
+            <div class="w-full h-24 bg-slate-800/50 rounded-xl mb-4"></div><div class="h-8 bg-slate-700/50 rounded-xl w-full"></div>
+          </div>`).join("");
+
+        try {
+          const response = await fetch(API_URL + "?action=getActivities&userId=U-GUEST");
+          const result = await response.json();
+          
+          if (result.status === "success" && result.data.length > 0) {
+            grid.innerHTML = result.data.map((a) => {
+              const distance = a.DistanceKM || a.Distance_KM || 0;
+              const duration = Number(a.DurationSeconds || a.Duration_Min || 0);
+              const fileUrl = a.FileURL || a.Photo_URL || "";
+              return `
+                <div class="glass-panel p-6 rounded-3xl gold-border relative overflow-hidden group animate-fade-in">
+                  <div class="absolute top-0 right-0 p-3"><span class="bg-sky-500/20 text-sky-400 text-[10px] px-2 py-1 rounded-full font-bold">VERIFIED</span></div>
+                  <div class="flex items-center space-x-4 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 flex items-center justify-center"><i class="fas fa-running text-sky-400 text-xl"></i></div>
+                    <div><h4 class="font-bold text-white">Track Run</h4><p class="text-xs text-slate-500">${a.Timestamp ? new Date(a.Timestamp).toLocaleString() : "Unknown time"}</p></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-4 mb-4">
+                    <div class="text-center"><p class="text-[10px] text-slate-500 uppercase">Dist</p><p class="font-bold text-white">${distance} km</p></div>
+                    <div class="text-center"><p class="text-[10px] text-slate-500 uppercase">Pace</p><p class="font-bold text-white">${a.Pace || "-"}</p></div>
+                    <div class="text-center"><p class="text-[10px] text-slate-500 uppercase">Dur</p><p class="font-bold text-white">${Math.round(duration / 60)} m</p></div>
+                  </div>
+                  ${fileUrl ? `<div class="w-full h-32 bg-slate-800 rounded-xl mb-4 overflow-hidden border border-slate-700"><img src="${fileUrl}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>` : ""}
+                  <button class="w-full py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold transition text-slate-300">DETAILS</button>
+                </div>`;
+            }).join("");
+          } else {
+             grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">No activities found in cloud yet.</div>`;
+          }
+        } catch (error) {
+          console.error("Fetch Activities Error:", error);
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400">Failed to load data from Cloud API.</div>`;
+        }
+      }
+
+      async function fetchUsers() {
+        const body = document.getElementById("user-table-body");
+        body.innerHTML = Array(3).fill(`
+          <tr class="border-b border-slate-800 animate-pulse">
+            <td class="p-4 flex items-center space-x-3"><div class="w-10 h-10 rounded-full bg-slate-700"></div><div class="h-4 w-32 bg-slate-700 rounded"></div></td>
+            <td class="p-4"><div class="h-4 w-40 bg-slate-800 rounded"></div></td><td class="p-4"><div class="h-4 w-16 bg-slate-800 rounded"></div></td>
+            <td class="p-4"><div class="h-4 w-24 bg-slate-800 rounded"></div></td><td class="p-4"><div class="h-4 w-12 bg-slate-700 rounded-full"></div></td>
+          </tr>`).join("");
+
+        try {
+          const response = await fetch(API_URL + "?action=getUsers");
+          const result = await response.json();
+
+          if (result.status === "success" && result.data.length > 0) {
+            body.innerHTML = result.data.map(u => `
+              <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition animate-fade-in">
+                <td class="p-4 flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-full bg-fuchsia-500 flex items-center justify-center font-bold text-white">${u.FullName ? u.FullName.charAt(0) : "U"}</div>
+                  <span class="font-semibold text-white">${u.FullName || "Unknown"}</span>
+                </td>
+                <td class="p-4 text-slate-400 text-sm">${u.Email || "-"}</td>
+                <td class="p-4 text-luxury font-bold">${u.GoalDistance || "-"} km</td>
+                <td class="p-4 text-slate-500 text-xs">${u.CreatedAt ? new Date(u.CreatedAt).toLocaleDateString() : "-"}</td>
+                <td class="p-4 text-emerald-500 text-xs uppercase font-bold">Active</td>
+              </tr>`).join("");
+          } else {
+            body.innerHTML = `<tr><td class="p-8 text-center text-slate-500" colspan="5">No users found.</td></tr>`;
+          }
+        } catch(e) {
+          console.error("Fetch Users Error:", e);
+          body.innerHTML = `<tr><td class="p-8 text-center text-red-400" colspan="5">Failed to load users.</td></tr>`;
+        }
+      }
+      
+      document.addEventListener("DOMContentLoaded", () => {
+         switchTab('dashboard');
+      });
+    </script>
+  </body>
+</html>
